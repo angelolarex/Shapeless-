@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /carrello.html
+Disallow: /checkout.html
+Disallow: /grazie.html
+Disallow: /ordine-ricevuto.html
+Disallow: /accedi.html
+Disallow: /pannello
+
+Sitemap: https://shapeless.shop/sitemap.xml
