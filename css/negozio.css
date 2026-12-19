@@ -212,6 +212,13 @@
 }
 .carrello-rimuovi:hover { color: #a3242b; }
 .carrello-prezzo { font-size: 16px; font-weight: 500; white-space: nowrap; }
+/* telefono: la colonna centrale puo' restringersi, cosi' il prezzo di riga non esce dallo schermo */
+@media (max-width: 520px) {
+  .carrello-riga { grid-template-columns: 72px minmax(0, 1fr) auto; gap: 14px; }
+  .carrello-img { width: 72px; height: 92px; }
+  .carrello-strumenti { gap: 12px; flex-wrap: wrap; }
+  .carrello-prezzo { font-size: 15px; }
+}
 
 .qta {
   display: inline-flex; align-items: center; border: 1px solid var(--border);

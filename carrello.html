@@ -244,8 +244,9 @@
       /* --- barra della spedizione gratuita: una leva, non un ornamento --- */
       var bg = document.getElementById('barra-gratis');
       if (t.spedizioneGratis) {
-        bg.innerHTML = '<strong>Spedizione gratuita.</strong> Il tuo ordine supera i ' +
-                       euro(C.spedizione.sogliaGratis) + '.';
+        bg.innerHTML = (C.spedizione.sogliaGratis > 0)
+          ? '<strong>Spedizione gratuita.</strong> Il tuo ordine supera i ' + euro(C.spedizione.sogliaGratis) + '.'
+          : '<strong>Spedizione gratuita in Italia.</strong>';
       } else {
         var perc = Math.min(100, (t.subtotale / C.spedizione.sogliaGratis) * 100);
         bg.innerHTML = 'Ti mancano <strong>' + euro(t.mancaAGratis) +

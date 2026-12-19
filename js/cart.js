@@ -210,6 +210,22 @@
   /* Data di consegna mostrata al cliente: giorni di produzione + i giorni
      MASSIMI di viaggio della zona (Italia se non si sa il paese). Una data
      sola, gia' comprensiva di tutto: il cliente non deve fare somme. */
+  /* Festivita' nazionali italiane: nei giorni festivi non si produce e il
+     corriere non consegna, quindi non vanno contati come giorni lavorativi.
+     Pasquetta e' calcolata (calendario gregoriano). */
+  function festivoIT(d) {
+    var md = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    if (['01-01','01-06','04-25','05-01','06-02','08-15','11-01','12-08','12-25','12-26'].indexOf(md) !== -1) return true;
+    var y = d.getFullYear();
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, dd = Math.floor(b / 4), e = b % 4,
+        f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
+        h = (19 * a + b - dd - g + 15) % 30, i = Math.floor(c / 4), k = c % 4,
+        l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+        mese = Math.floor((h + l - 7 * m + 114) / 31), giorno = ((h + l - 7 * m + 114) % 31) + 1;
+    var pasquetta = new Date(y, mese - 1, giorno + 1);
+    return d.getMonth() === pasquetta.getMonth() && d.getDate() === pasquetta.getDate();
+  }
+
   function dataConsegna(codicePaese) {
     var C = cfg();
     var viaggio = 3;
@@ -223,7 +239,7 @@
     var aggiunti = 0;
     while (aggiunti < giorni) {
       d.setDate(d.getDate() + 1);
-      if (d.getDay() !== 0 && d.getDay() !== 6) aggiunti++;
+      if (d.getDay() !== 0 && d.getDay() !== 6 && !festivoIT(d)) aggiunti++;
     }
     /* la data si scrive nella lingua scelta dal visitatore (pulsante EN) */
     var lingua = 'it-IT';
